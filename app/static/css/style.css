@@ -47,7 +47,8 @@ body {
 
 .app-sidebar .nav-link.active {
     color: #fff;
-    background: var(--bs-primary);
+    background: var(--bs-white);
+    color: var(--bs-black);
     font-weight: 500;
 }
 
@@ -74,4 +75,36 @@ body {
     .app-content {
         padding: 1rem;
     }
+}
+
+/* Карточки статистики на dashboard */
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--bs-secondary-color);
+    font-weight: 600;
+}
+
+/* Цветные полоски статусов (border-start уже задан классами) */
+.border-open {
+    border-left-color: var(--bs-primary) !important;
+}
+
+.border-pending {
+    border-left-color: var(--bs-warning) !important;
+}
+
+.border-completed {
+    border-left-color: var(--bs-success) !important;
+}
+
+.border-closed {
+    border-left-color: var(--bs-secondary) !important;
 }
