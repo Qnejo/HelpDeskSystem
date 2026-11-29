@@ -40,8 +40,8 @@
                             <label class="form-label small fw-medium" for="last_name">Фамилия</label>
                             <input autocomplete="family-name" class="form-control {% if errors and errors.last_name %}is-invalid{% endif %}" id="last_name"
                                    name="last_name"
-                                   placeholder="Петров"
                                    type="text"
+                                   placeholder="Петров"
                                    value="{{ form.last_name if form else '' }}">
                             {% if errors and errors.last_name %}
                             <div class="invalid-feedback">{{ errors.last_name }}</div>
@@ -58,8 +58,8 @@
                             </span>
                             <input autocomplete="email" class="form-control {% if errors and errors.email %}is-invalid{% endif %}" id="email"
                                    name="email"
-                                   placeholder="ivan@example.com"
                                    type="email"
+                                   placeholder="ivan@example.com"
                                    value="{{ form.email if form else '' }}">
                             {% if errors and errors.email %}
                             <div class="invalid-feedback">{{ errors.email }}</div>
@@ -89,12 +89,12 @@
                         <label class="form-label small fw-medium" for="role">Роль</label>
                         <select class="form-select {% if errors and errors.role %}is-invalid{% endif %}" id="role"
                                 name="role">
-                            <option form.role== if value="USER" {%
-                            "USER" or not form.role %}selected{% endif %}>Пользователь</option>
-                            <option form.role== if value="AGENT" {%
-                            "AGENT" %}selected{% endif %}>Специалист</option>
-                            <option form.role== if value="ADMIN" {%
-                            "ADMIN" %}selected{% endif %}>Администратор</option>
+                            <option form form.role== if not or value="USER" {%
+                            'USER' %}selected{% endif %}>Пользователь</option>
+                            <option and form form.role== if value="AGENT" {%
+                            'AGENT' %}selected{% endif %}>Специалист</option>
+                            <option and form form.role== if value="ADMIN" {%
+                            'ADMIN' %}selected{% endif %}>Администратор</option>
                         </select>
                         {% if errors and errors.role %}
                         <div class="invalid-feedback">{{ errors.role }}</div>
@@ -103,11 +103,8 @@
 
                     <!-- Активен -->
                     <div class="form-check form-switch mt-3 mb-4">
-                        <input %}
-                               %}checked{%
-                               class="form-check-input"
-                               endif
-                               form
+                        <input %} %}checked{%
+                               class="form-check-input" endif form
                                form.is_active id="is_active" if name="is_active" not or type="checkbox" value="true" {%>
                         <label class="form-check-label small" for="is_active">Активен</label>
                     </div>
@@ -116,9 +113,7 @@
                         <button class="btn btn-dark flex-grow-1" type="submit">
                             <i class="bi bi-person-plus me-1"></i> Создать аккаунт
                         </button>
-                        <a class="btn btn-outline-dark" href="/users" type="button">
-                            Отмена
-                        </a>
+                        <a class="btn btn-outline-secondary" href="/users">Отмена</a>
                     </div>
                 </form>
             </div>
