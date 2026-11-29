@@ -10,8 +10,8 @@ class TicketHistory(Base):
     __tablename__ = "ticket_history"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    ticket_id: Mapped[int] = mapped_column(ForeignKey("ticket.id"))
-    changed_by: Mapped[int | None] = mapped_column(ForeignKey("user.id"))
+    ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id"))
+    changed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     field_name: Mapped[str] = mapped_column(String(100))
     old_value: Mapped[str | None] = mapped_column(Text)
     new_value: Mapped[str | None] = mapped_column(Text)
