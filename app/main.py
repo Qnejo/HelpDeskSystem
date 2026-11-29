@@ -5,7 +5,7 @@ from starlette.staticfiles import StaticFiles
 
 from app.config import settings
 from app.db import engine, Base
-from app.routers import auth, dashboard, root
+from app.routers import auth, dashboard, root, users
 
 Base.metadata.create_all(bind=engine)
 
@@ -31,3 +31,4 @@ async def auth_redirect(request: Request, exc):
 app.include_router(root.router)
 app.include_router(auth.router)
 app.include_router(dashboard.router)
+app.include_router(users.router)

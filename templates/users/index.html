@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Пользователи — Helpdesk{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-secondary">Список пользователей системы</span>
+    {% if authed_user.role.value == "ADMIN" %}
+    <a class="btn btn-success" href="/users/new">+ Добавить пользователя</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th style="width: 60px;">ID</th>
+                <th>Имя</th>
+                <th>Фамилия</th>
+                <th>Email</th>
+                <th style="width: 120px;">Роль</th>
+                <th style="width: 110px;">Статус</th>
+                <th style="width: 1%;">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for user in all_users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.first_name }}</td>
+                <td>{{ user.last_name }}</td>
+                <td>{{ user.email or '—' }}</td>
+                <td>{{ user.role.value or '—' }}</td>
+                <td>
+                    {% if user.is_active %}
+                    <span class="badge text-bg-success">Активен</span>
+                    {% else %}
+                    <span class="badge text-bg-secondary">Отключён</span>
+                    {% endif %}
+                </td>
+                <td class="text-end text-nowrap" style="width: 1%;">
+                    <a class="btn btn-sm btn-outline-primary"
+                       href="/users/{{ user.id }}/edit">Изменить</a>
+                    <a class="btn btn-sm btn-outline-danger"
+                       href="/users/{{ user.id }}/delete">Удалить</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td class="text-center text-secondary fst-italic py-4" colspan="7">
+                    Пользователи отсутствуют
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
