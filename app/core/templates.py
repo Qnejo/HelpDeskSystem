@@ -9,9 +9,9 @@ templates = Jinja2Templates(directory="templates")
 def render(request: Request, name: str, user, context: dict | None = None, **kwargs):
     ctx = {
         "request": request,
-        "user": user,
+        "authed_user": user,
         "flashes": get_flashed_messages(request),
     }
     if context:
         ctx.update(context)
-    return templates.TemplateResponse(name, ctx, **kwargs)
+    return templates.TemplateResponse(request, name, ctx, **kwargs)
