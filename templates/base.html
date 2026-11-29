@@ -56,6 +56,33 @@
             </a>
         </li>
         <li class="nav-item">
+            <a aria-controls="directoriesMenu"
+               aria-expanded="{% if active_page in ('directories', 'categories', 'priorities') %}true{% else %}false{% endif %}"
+               class="nav-link d-flex align-items-center justify-content-between
+                      {% if active_page in ('directories', 'categories', 'priorities') %}active{% endif %}"
+               data-bs-toggle="collapse"
+               href="#directoriesMenu"
+               role="button">
+                <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-journal"></i>
+                    <span>Справочники</span>
+                </span>
+                <i class="bi bi-chevron-down small"></i>
+            </a>
+
+            <div class="collapse {% if active_page in ('directories', 'categories', 'priorities') %}show{% endif %}"
+                 id="directoriesMenu">
+                <ul class="nav flex-column ms-3">
+                    <li class="nav-item">
+                        <a class="nav-link {% if active_page == 'categories' %}active{% endif %}"
+                           href="/directories/categories">
+                            <i class="bi bi-tags"></i> <span>Категории</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+        <li class="nav-item">
             <a class="nav-link {% if active_page == 'settings' %}active{% endif %}" href="/settings">
                 <i class="bi bi-gear"></i> <span>Настройки</span>
             </a>
