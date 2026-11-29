@@ -25,9 +25,9 @@
         </a>
         <div class="d-flex align-items-center gap-2">
             <span class="badge bg-light text-dark">
-                <i class="bi bi-person-circle"></i> AuthUser
+                <i class="bi bi-person-circle"></i> {{ authed_user.first_name }} {{ authed_user.last_name }}
             </span>
-            <a class="badge" href="#">Выйти</a>
+            <a class="badge" href="/logout">Выйти</a>
         </div>
     </div>
 </nav>
