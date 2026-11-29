@@ -7,7 +7,7 @@ from app.core.security import verify_password
 from app.core.templates import templates
 from app.db import get_db
 from app.models import User
-from app.schemas.user import UserLogin
+from app.schemas import UserLogin
 
 router = APIRouter()
 
@@ -20,10 +20,11 @@ async def login_page(request: Request):
 @router.post("/login")
 def login_submit(
         request: Request,
-        email: str = Form(...),
-        password: str = Form(...),
+        email: str | None = Form(None),
+        password: str | None = Form(None),
         db: Session = Depends(get_db)
 ):
+    print("LOGIN_SUBMIT CALLED", email)
     try:
         data = UserLogin(email=email, password=password)
     except ValidationError:
