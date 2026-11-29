@@ -16,7 +16,7 @@ services:
     build: .
     container_name: helpdesk-web
     ports:
-      - "8000:80"
+      - "8000:8000"
     volumes:
       - ./app:/code/app
       - ./templates:/code/templates
