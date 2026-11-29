@@ -10,3 +10,8 @@ class UserForm(BaseModel):
     password: str = Field(..., min_length=6, max_length=128)
     role: UserRole = UserRole.USER
     is_active: bool = True
+
+
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str = Field(..., max_length=128)
