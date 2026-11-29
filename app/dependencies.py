@@ -21,3 +21,4 @@ def require_authorization(user: User | None = Depends(get_current_user)):
 def require_admin(user: User | None = Depends(require_authorization)):
     if user.role.value != "ADMIN":
         raise HTTPException(status_code=403, detail="Forbidden")
+    return user

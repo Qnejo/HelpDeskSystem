@@ -24,8 +24,8 @@ async def parse_form(request: Request, checkboxes: tuple[str, ...] = ()) -> dict
 
 # render form with errors
 def render_form_error(
-        templates: Jinja2Templates,
         request: Request,
+        templates: Jinja2Templates,
         template: str,
         user,
         form_dict: dict,
@@ -35,9 +35,9 @@ def render_form_error(
 ):
     ctx = {
         "request": request,
-        "user": user,
+        "authed_user": user,
         "form": FormView(form_dict),
         "errors": errors,
     }
     ctx.update(extra)
-    return templates.TemplateResponse(template, ctx, status_code=status_code)
+    return templates.TemplateResponse(request, template, ctx, status_code=status_code)
