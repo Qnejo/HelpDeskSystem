@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль пользователя — Helpdesk{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+        <!-- Заголовок с кнопкой "Назад" -->
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h1 class="h4 mb-0">Профиль пользователя</h1>
+            <a class="btn btn-sm btn-outline-secondary" href="/users">
+                <i class="bi bi-arrow-left me-1"></i>Назад к списку
+            </a>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+
+                <!-- Мини-шапка с аватаром-заглушкой и статусом -->
+                <div class="d-flex align-items-center mb-4 pb-3 border-bottom">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center me-3"
+                         style="width: 48px; height: 48px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="h5 mb-1">{{ user.first_name }} {{ user.last_name }} {% if user.id == authed_user.id
+                            %} (Вы) {% endif %}</h2>
+                        <span class="badge {% if user.is_active %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+                            {% if user.is_active %}Активен{% else %}Отключён{% endif %}
+                        </span>
+                        {% if not user.role.value == "ADMIN" %}
+                        <a class="badge text-bg-primary" href="/users/{{ user.id }}/change-available">
+                            {% if not user.is_active %}Активировать{% else %}Отключить{% endif %}
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ID -->
+                <div class="mb-3">
+                    <label class="form-label small fw-medium text-muted">Системный ID</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-body-tertiary text-body-secondary">
+                            <i class="bi bi-hash"></i>
+                        </span>
+                        <input class="form-control bg-body-tertiary" readonly style="max-width: 70px;" type="text"
+                               value="{{ user.id }}">
+                    </div>
+                </div>
+
+                <!-- Имя и Фамилия -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-medium">Имя</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-body-tertiary text-body-secondary">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input class="form-control bg-body-tertiary" readonly
+                                   type="text" value="{{ user.first_name or '—' }}">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-medium">Фамилия</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-body-tertiary text-body-secondary">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input class="form-control bg-body-tertiary" readonly type="text"
+                                   value="{{ user.last_name or '—' }}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label small fw-medium">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-body-tertiary text-body-secondary">
+                            <i class="bi bi-envelope"></i>
+                        </span>
+                        <input class="form-control bg-body-tertiary" readonly type="text"
+                               value="{{ user.email or '—' }}">
+                    </div>
+                </div>
+
+                <!-- Роль -->
+                <div class="mb-3">
+                    <label class="form-label small fw-medium">Роль в системе</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-body-tertiary text-body-secondary">
+                            <i class="bi bi-shield-check"></i>
+                        </span>
+                        <input class="form-control bg-body-tertiary" readonly
+                               type="text"
+                               value="{% if user.role.value == 'ADMIN' %}Администратор{% elif user.role.value == 'AGENT' %}Специалист{% else %}Пользователь{% endif %}">
+                    </div>
+                </div>
+
+                {% if authed_user.role.value == "ADMIN" %}
+                <!-- Кнопки действий -->
+                <div class="d-flex gap-2 mt-3 pt-3 border-top">
+
+                    {% if user.role.value != "ADMIN" or user.id == authed_user.id %}
+                    <a class="btn btn-dark flex-grow-1" href="/users/{{ user.id }}/edit">
+                        <i class="bi bi-pencil-square me-1"></i> Редактировать
+                    </a>
+                    <a class="btn btn-outline-dark" data-bs-target="#changePasswordModal"
+                       data-bs-toggle="modal" type="button">
+                        <i class="bi bi-key"></i> Сменить пароль
+                    </a>
+
+                    <!-- Кнопка удаления (только для админа и нельзя удалить самого себя) -->
+                    {% if user.role.value != "ADMIN" and user.id != authed_user.id %}
+                    <a class="btn btn-outline-danger"
+                       data-bs-target="#deleteUserModal"
+                       data-bs-toggle="modal"
+                       href="/users/{{ user.id }}/delete"
+                       title="Удалить пользователя">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                    {% endif %}
+                    {% else %}
+                    Редактирование пользователя невозможно
+                    {% endif %}
+
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- модальное окно на удаление -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Удаление пользователя</h5>
+                <button class="btn-close" data-bs-dismiss="modal"
+                        type="button"></button>
+            </div>
+
+            <div class="modal-body">
+                Вы действительно хотите удалить пользователя
+                <strong>{{ user.first_name }} {{ user.last_name }}</strong>?
+                <p class="text-danger mb-0 mt-2">
+                    Это действие нельзя отменить.
+                </p>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline-dark"
+                        data-bs-dismiss="modal"
+                        type="button">
+                    Отмена
+                </button>
+
+                <form action="/users/{{ user.id }}/delete"
+                      method="POST">
+                    <button class="btn btn-danger" type="submit">
+                        Удалить
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- модальное окно на смену пароля -->
+<div aria-hidden="true" aria-labelledby="changePasswordModalLabel" class="modal fade"
+     id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form action="/users/{{ user.id }}/change-password" method="POST" novalidate>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changePasswordModalLabel">Смена пароля</h5>
+                    <button aria-label="Закрыть" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    {% if errors and errors.__root__ %}
+                    <div class="alert alert-danger py-2 small mb-3">
+                        <i class="bi bi-exclamation-circle me-1"></i>{{ errors.__root__ }}
+                    </div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label class="form-label" for="new_password">Новый пароль</label>
+                        <input autocomplete="new-password"
+                               class="form-control {% if errors and errors.new_password %}is-invalid{% endif %}"
+                               id="new_password"
+                               minlength="6" name="new_password" required
+                               type="password">
+                        {% if errors%}
+                        <div class="invalid-feedback">{{ errors.new_password }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="new_password_confirm">Повторите пароль</label>
+                        <input autocomplete="new-password"
+                               class="form-control {% if errors and errors.new_password_confirm %}is-invalid{% endif %}"
+                               id="new_password_confirm"
+                               minlength="6" name="new_password_confirm" required
+                               type="password">
+                        {% if errors %}
+                        <div class="invalid-feedback">{{ errors.new_password_confirm }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline-dark" data-bs-dismiss="modal" type="button">Отмена</button>
+                    <button class="btn btn-dark" type="submit">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    {%
+        if open_password_modal %
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        new bootstrap.Modal(document.getElementById('changePasswordModal')).show();
+    });
+    {%
+        endif %
+    }
+</script>
+{% endblock %}

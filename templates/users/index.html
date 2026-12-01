@@ -21,16 +21,14 @@
                 <th>Email</th>
                 <th style="width: 120px;">Роль</th>
                 <th style="width: 110px;">Статус</th>
-                {% if authed_user.role == "ADMIN" %}
-                <th style="width: 1%;">Действия</th>
-                {% endif %}
             </tr>
             </thead>
             <tbody>
             {% for user in all_users %}
-            <tr>
+            <tr class="clickable-row" onclick="window.open('/users/{{ user.id }}/detail', '_self')"
+                style="cursor: pointer;">
                 <td>{{ user.id }}</td>
-                <td>{{ user.first_name }}</td>
+                <td>{{ user.first_name }} {% if user.id == authed_user.id %} (Вы) {% endif %}</td>
                 <td>{{ user.last_name }}</td>
                 <td>{{ user.email or '—' }}</td>
                 <td>{{ user.role.value or '—' }}</td>
@@ -41,18 +39,10 @@
                     <span class="badge text-bg-secondary">Отключён</span>
                     {% endif %}
                 </td>
-                {% if authed_user.role == "ADMIN" %}
-                <td class="text-end text-nowrap" style="width: 1%;">
-                    <a class="btn btn-sm btn-outline-primary"
-                       href="/users/{{ user.id }}/edit">Изменить</a>
-                    <a class="btn btn-sm btn-outline-danger"
-                       href="/users/{{ user.id }}/delete">Удалить</a>
-                </td>
-                {% endif %}
             </tr>
             {% else %}
             <tr>
-                <td class="text-center text-secondary fst-italic py-4" colspan="7">
+                <td class="text-center text-secondary fst-italic py-4" colspan="6">
                     Пользователи отсутствуют
                 </td>
             </tr>

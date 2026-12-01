@@ -10,8 +10,11 @@ class FormView:
 
 
 # pydantic errors to {field: message}
-def form_errors(e: ValidationError):
-    return {err["loc"][0]: err["msg"] for err in e.errors()}
+def form_errors(e: ValidationError) -> dict[str, str]:
+    return {
+        (err["loc"][0] if err["loc"] else "__root__"): err["msg"]
+        for err in e.errors()
+    }
 
 
 async def parse_form(request: Request, checkboxes: tuple[str, ...] = ()) -> dict:
@@ -27,7 +30,7 @@ def render_form_error(
         request: Request,
         templates: Jinja2Templates,
         template: str,
-        user,
+        authed_user,
         form_dict: dict,
         errors: dict,
         status_code: int = 400,
@@ -35,7 +38,7 @@ def render_form_error(
 ):
     ctx = {
         "request": request,
-        "authed_user": user,
+        "authed_user": authed_user,
         "form": FormView(form_dict),
         "errors": errors,
     }

@@ -7,19 +7,25 @@
     <div class="col-12 col-md-8 col-lg-6">
 
         <div class="d-flex align-items-center justify-content-center mb-3">
-            <h1 class="h4 mb-0">Новый пользователь</h1>
+            <h1 class="h4 mb-0">
+                {% if not user.id %}
+                Новый пользователь
+                {% else %}
+                Редактирование пользователя: {{ user.email }}
+                {% endif %}
+            </h1>
         </div>
-
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
 
-                {% if error %}
+                {% if errors and errors.__root__ %}
                 <div class="alert alert-danger py-2 small mb-3">
-                    <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+                    <i class="bi bi-exclamation-circle me-1"></i>{{ errors.__root__ }}
                 </div>
                 {% endif %}
 
-                <form action="/users/new" method="POST" novalidate>
+                <form action="{% if not user.id %}/users/new{% else %}/users/{{ user.id }}/edit{% endif %}"
+                      method="POST" novalidate>
 
                     <div class="row g-3">
                         <!-- Имя -->
@@ -29,7 +35,7 @@
                                    id="first_name"
                                    name="first_name"
                                    placeholder="Иван"
-                                   type="text" value="{{ form.first_name if form else '' }}">
+                                   type="text" value="{{ user.first_name if user else '' }}">
                             {% if errors and errors.first_name %}
                             <div class="invalid-feedback">{{ errors.first_name }}</div>
                             {% endif %}
@@ -40,9 +46,9 @@
                             <label class="form-label small fw-medium" for="last_name">Фамилия</label>
                             <input autocomplete="family-name" class="form-control {% if errors and errors.last_name %}is-invalid{% endif %}" id="last_name"
                                    name="last_name"
-                                   type="text"
                                    placeholder="Петров"
-                                   value="{{ form.last_name if form else '' }}">
+                                   type="text"
+                                   value="{{ user.last_name if user else '' }}">
                             {% if errors and errors.last_name %}
                             <div class="invalid-feedback">{{ errors.last_name }}</div>
                             {% endif %}
@@ -58,15 +64,16 @@
                             </span>
                             <input autocomplete="email" class="form-control {% if errors and errors.email %}is-invalid{% endif %}" id="email"
                                    name="email"
-                                   type="email"
                                    placeholder="ivan@example.com"
-                                   value="{{ form.email if form else '' }}">
+                                   type="email"
+                                   value="{{ user.email if user else '' }}">
                             {% if errors and errors.email %}
                             <div class="invalid-feedback">{{ errors.email }}</div>
                             {% endif %}
                         </div>
                     </div>
 
+                    {% if not user.id %}
                     <!-- Пароль -->
                     <div class="mt-3">
                         <label class="form-label small fw-medium" for="password">Пароль</label>
@@ -76,44 +83,61 @@
                             </span>
                             <input autocomplete="new-password" class="form-control {% if errors and errors.password %}is-invalid{% endif %}" id="password"
                                    name="password"
-                                   placeholder="Минимум 8 символов"
+                                   placeholder="Минимум 6 символов"
                                    type="password">
                             {% if errors and errors.password %}
                             <div class="invalid-feedback">{{ errors.password }}</div>
                             {% endif %}
                         </div>
                     </div>
-
+                    {% endif %}
+                    {% if user.role.value != "ADMIN" %}
                     <!-- Роль -->
                     <div class="mt-3">
                         <label class="form-label small fw-medium" for="role">Роль</label>
-                        <select class="form-select {% if errors and errors.role %}is-invalid{% endif %}" id="role"
-                                name="role">
-                            <option form form.role== if not or value="USER" {%
-                            'USER' %}selected{% endif %}>Пользователь</option>
-                            <option and form form.role== if value="AGENT" {%
-                            'AGENT' %}selected{% endif %}>Специалист</option>
-                            <option and form form.role== if value="ADMIN" {%
-                            'ADMIN' %}selected{% endif %}>Администратор</option>
+                        <select class="form-select" id="role" name="role">
+                            <option if
+                                    not or user user.role.value== value="USER" {%
+                            'USER' %}selected{% endif %}>
+                            Пользователь
+                            </option>
+                            <option and
+                                    if user user.role.value== value="AGENT" {%
+                            'AGENT' %}selected{% endif %}>
+                            Специалист
+                            </option>
+                            <option and
+                                    if user user.role.value== value="ADMIN" {%
+                            'ADMIN' %}selected{% endif %}>
+                            Администратор
+                            </option>
                         </select>
-                        {% if errors and errors.role %}
-                        <div class="invalid-feedback">{{ errors.role }}</div>
-                        {% endif %}
                     </div>
 
-                    <!-- Активен -->
-                    <div class="form-check form-switch mt-3 mb-4">
-                        <input %} %}checked{%
-                               class="form-check-input" endif form
-                               form.is_active id="is_active" if name="is_active" not or type="checkbox" value="true" {%>
-                        <label class="form-check-label small" for="is_active">Активен</label>
-                    </div>
 
-                    <div class="d-flex gap-2">
+                    <!-- Активность -->
+                    <div class="form-check form-switch mt-3 mb-1">
+                        <input %}
+                               %}checked{%
+                               class="form-check-input"
+                               endif
+                               id="is_active"
+                               if name="is_active" not or type="checkbox" user user.is_active value="true" {%>
+                        <label class="form-check-label small" for="is_active">
+                            Активен
+                        </label>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex gap-2 mt-3">
                         <button class="btn btn-dark flex-grow-1" type="submit">
+                            {% if not user.id %}
                             <i class="bi bi-person-plus me-1"></i> Создать аккаунт
+                            {% else %}
+                            Сохранить изменения
+                            {% endif %}
                         </button>
-                        <a class="btn btn-outline-secondary" href="/users">Отмена</a>
+                        <a class="btn btn-outline-secondary" onclick="history.back()">Отмена</a>
                     </div>
                 </form>
             </div>

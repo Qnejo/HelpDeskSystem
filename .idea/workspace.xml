@@ -4,19 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f9ef4bb3-a270-4c74-9aa3-3460c1955cd9" name="Changes" comment="Добавлен общий layout и форма авторизации.">
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/core/templates.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/routers/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/routers/auth.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/HelpDeskSystem.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/HelpDeskSystem.iml" afterDir="false" />
+    <list default="true" id="f9ef4bb3-a270-4c74-9aa3-3460c1955cd9" name="Changes" comment="Исправлены шаблоны users.">
+      <change afterPath="$PROJECT_DIR$/templates/users/detail.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/users/edit.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/db/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/db/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/templates/auth/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/auth/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/core/forms.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/core/forms.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/dependencies.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/dependencies.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/routers/users.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/routers/users.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/schemas/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/schemas/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/schemas/user.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/schemas/user.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/users/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/users/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/users/new.html" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,13 +25,27 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="CSS File" />
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Qnejo&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Qnejo/HelpDeskSystem.git&quot;,
+    &quot;accountId&quot;: &quot;88eadcda-5f2f-4479-8b0e-18143daae96c&quot;
+  }
+}</component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 8
@@ -44,29 +57,75 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;Docker.Dockerfile.executor&quot;: &quot;Run&quot;,
     &quot;Docker.docker-compose.yaml: Compose Deployment.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.create_admin.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/dvedd/PycharmProjects/HelpDeskSystem/templates&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/dvedd/PycharmProjects/HelpDeskSystem/templates/users&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;swagger&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\dvedd\PycharmProjects\HelpDeskSystem\templates\users" />
       <recent name="C:\Users\dvedd\PycharmProjects\HelpDeskSystem\templates" />
       <recent name="C:\Users\dvedd\PycharmProjects\HelpDeskSystem\templates\auth" />
       <recent name="C:\Users\dvedd\PycharmProjects\HelpDeskSystem" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Docker.docker-compose.yaml: Compose Deployment">
+    <configuration name="create_admin" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="HelpDeskSystem" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/app/scripts" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/app/scripts/create_admin.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="Dockerfile" type="docker-deploy" factoryName="dockerfile" temporary="true" server-name="Docker">
+      <deployment type="dockerfile">
+        <settings>
+          <option name="sourceFilePath" value="Dockerfile" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
+      <deployment type="dockerfile">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
     <configuration name="docker-compose.yaml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
       <deployment type="docker-compose.yml">
         <settings>
@@ -78,6 +137,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Docker.docker-compose.yaml: Compose Deployment" />
+        <item itemvalue="Python.create_admin" />
+        <item itemvalue="Docker.Dockerfile" />
       </list>
     </recent_temporary>
   </component>
@@ -136,7 +197,151 @@
       <option name="project" value="LOCAL" />
       <updated>1795912408896</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Исправлены докер-файлы.">
+      <option name="closed" value="true" />
+      <created>1795915189753</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1795915189753</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Добавлен маршрут для отображения страницы авторизации.">
+      <option name="closed" value="true" />
+      <created>1795915401153</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1795915401153</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Обновлены зависимости.">
+      <option name="closed" value="true" />
+      <created>1795915416758</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1795915416758</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Добавлены стили. Улучшены страница авторизации и макет.">
+      <option name="closed" value="true" />
+      <created>1795958717673</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1795958717673</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Добавлен шаблон дашборда.">
+      <option name="closed" value="true" />
+      <created>1795962016257</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1795962016258</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Добавлена авторизация через куки.&#10;&#10;- POST /login валидируется UserLogin schema.&#10;- GET /logout очищает сессию.&#10;- GET / редирект на /login или /dashboard.&#10;- login.html теперь не наследует base.html.&#10;- Вывод ошибки в login.html.&#10;- Созданы маршруты для авторизации.&#10;- Скрипт для создания админа.">
+      <option name="closed" value="true" />
+      <created>1795972980789</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1795972980789</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Схема UserLogin для валидации.">
+      <option name="closed" value="true" />
+      <created>1795973027578</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1795973027578</updated>
+    </task>
+    <task id="LOCAL-00013" summary="Пофикшены опечатки в models.">
+      <option name="closed" value="true" />
+      <created>1795973059083</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1795973059083</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Postgres запускается раньше приложения. Обновлены зависимости.">
+      <option name="closed" value="true" />
+      <created>1795973199282</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1795973199282</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Фикс валидации в auth.">
+      <option name="closed" value="true" />
+      <created>1795976532288</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1795976532288</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Добавлен пункт &quot;Справочники&quot;">
+      <option name="closed" value="true" />
+      <created>1795980623938</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1795980623938</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Добавлена страница со списком пользователей и функцией добавить для администратора.">
+      <option name="closed" value="true" />
+      <created>1795980669317</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1795980669317</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Добавлены хелперы.">
+      <option name="closed" value="true" />
+      <created>1795982164336</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1795982164336</updated>
+    </task>
+    <task id="LOCAL-00019" summary="Фикс render.">
+      <option name="closed" value="true" />
+      <created>1795982797393</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1795982797393</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Добавлены flash-уведомления.">
+      <option name="closed" value="true" />
+      <created>1795982841439</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1795982841439</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Фикс ошибок создания пользователя.">
+      <option name="closed" value="true" />
+      <created>1795985468337</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1795985468337</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Рефактор с хелперами.">
+      <option name="closed" value="true" />
+      <created>1795985505266</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1795985505266</updated>
+    </task>
+    <task id="LOCAL-00023" summary="Исправлены шаблоны users.">
+      <option name="closed" value="true" />
+      <created>1795986752023</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1795986752023</updated>
+    </task>
+    <option name="localTasksCounter" value="24" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -162,7 +367,25 @@
     <MESSAGE value="Добавлен файл зависимостей." />
     <MESSAGE value="Добавлено подключение к БД и файл с конфигами." />
     <MESSAGE value="Добавлен общий layout и форма авторизации." />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавлен общий layout и форма авторизации." />
+    <MESSAGE value="Исправлены докер-файлы." />
+    <MESSAGE value="Добавлен маршрут для отображения страницы авторизации." />
+    <MESSAGE value="Обновлены зависимости." />
+    <MESSAGE value="Добавлены стили. Улучшены страница авторизации и макет." />
+    <MESSAGE value="Добавлен шаблон дашборда." />
+    <MESSAGE value="Добавлена авторизация через куки.&#10;&#10;- POST /login валидируется UserLogin schema.&#10;- GET /logout очищает сессию.&#10;- GET / редирект на /login или /dashboard.&#10;- login.html теперь не наследует base.html.&#10;- Вывод ошибки в login.html.&#10;- Созданы маршруты для авторизации.&#10;- Скрипт для создания админа." />
+    <MESSAGE value="Схема UserLogin для валидации." />
+    <MESSAGE value="Пофикшены опечатки в models." />
+    <MESSAGE value="Postgres запускается раньше приложения. Обновлены зависимости." />
+    <MESSAGE value="Фикс валидации в auth." />
+    <MESSAGE value="Добавлен пункт &quot;Справочники&quot;" />
+    <MESSAGE value="Добавлена страница со списком пользователей и функцией добавить для администратора." />
+    <MESSAGE value="Добавлены хелперы." />
+    <MESSAGE value="Фикс render." />
+    <MESSAGE value="Добавлены flash-уведомления." />
+    <MESSAGE value="Фикс ошибок создания пользователя." />
+    <MESSAGE value="Рефактор с хелперами." />
+    <MESSAGE value="Исправлены шаблоны users." />
+    <option name="LAST_COMMIT_MESSAGE" value="Исправлены шаблоны users." />
     <option name="OPTIMIZE_IMPORTS_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REFORMAT_BEFORE_PROJECT_COMMIT" value="true" />
     <option name="REARRANGE_BEFORE_PROJECT_COMMIT" value="true" />

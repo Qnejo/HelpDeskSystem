@@ -12,7 +12,13 @@ def get_current_user(request: Request, db: Session = Depends(get_db)):
     return db.get(User, user_id)
 
 
-def require_authorization(user: User | None = Depends(get_current_user)):
+def require_active_user(user: User = Depends(get_current_user)):
+    if not user.is_active:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    return user
+
+
+def require_authorization(user: User | None = Depends(require_active_user)):
     if not user:
         raise HTTPException(status_code=401, detail="Unauthorized")
     return user
